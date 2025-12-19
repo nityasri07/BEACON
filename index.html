@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BEACON – Smart Monitoring</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+    --glass: rgba(255,255,255,0.18);
+    --border: rgba(255,255,255,0.35);
+}
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    min-height:100vh;
+    background: linear-gradient(135deg,#ff6fd8,#6a5af9,#43cea2);
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+    color:#fff;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* Header */
+header{
+    text-align:center;
+    padding:25px 15px;
+}
+header h1{
+    margin:0;
+    font-size:32px;
+    letter-spacing:1px;
+}
+header p{
+    margin-top:8px;
+    opacity:0.9;
+}
+
+/* Container */
+.container{
+    max-width:480px;
+    margin:auto;
+    padding:15px;
+}
+
+/* Glass Cards */
+.card{
+    background:var(--glass);
+    backdrop-filter: blur(18px);
+    border:1px solid var(--border);
+    border-radius:24px;
+    padding:22px;
+    margin-bottom:22px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.35);
+    animation:fadeUp 0.6s ease forwards;
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(20px)}
+    to{opacity:1; transform:translateY(0)}
+}
+
+.card h2{
+    margin:0;
+    font-size:20px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.value{
+    font-size:34px;
+    font-weight:700;
+    margin:12px 0;
+}
+
+/* Badges */
+.badge{
+    display:inline-block;
+    padding:7px 18px;
+    border-radius:30px;
+    font-size:14px;
+    font-weight:500;
+}
+.good{background:#00f2a6;color:#004d36;}
+.warn{background:#ffe066;color:#6b5500;}
+.alert{background:#ff6b6b;color:#5c0000;}
+
+/* Progress */
+.progress{
+    width:100%;
+    height:14px;
+    background:rgba(255,255,255,0.25);
+    border-radius:30px;
+    overflow:hidden;
+}
+.progress-bar{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#00f2fe,#4facfe);
+    animation:loadBar 2s ease forwards;
+}
+@keyframes loadBar{
+    to{width:70%}
+}
+
+/* Pulse animation */
+.heart{
+    animation:beat 1s infinite;
+}
+@keyframes beat{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.15)}
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:20px;
+    font-size:13px;
+    opacity:0.85;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>BEACON</h1>
+    <p>Smart Child Monitoring Interface</p>
+</header>
+
+<div class="container">
+
+    <!-- Sleep -->
+    <div class="card">
+        <h2>💤 Sleep Schedule</h2>
+        <div class="value">7h 30m</div>
+        <span class="badge good">Healthy Sleep</span>
+    </div>
+
+    <!-- Hydration -->
+    <div class="card">
+        <h2>💧 Hydration Level</h2>
+        <div class="value" id="hydrationText">70%</div>
+        <div class="progress">
+            <div class="progress-bar"></div>
+        </div>
+        <br>
+        <span class="badge warn">Time to Drink Water</span>
+    </div>
+
+    <!-- Pulse -->
+    <div class="card">
+        <h2 class="heart">❤️ Pulse Rate</h2>
+        <div class="value" id="pulse">78 BPM</div>
+        <span class="badge good">Normal Range</span>
+    </div>
+
+    <!-- Activity -->
+    <div class="card">
+        <h2>🏃 Activity Tracking</h2>
+        <div class="value">1,280 Steps</div>
+        <span class="badge good">Active Today</span>
+    </div>
+
+    <!-- Summary -->
+    <div class="card">
+        <h2>📊 Daily Summary</h2>
+        <div class="value">😊</div>
+        <p>Child wellbeing is stable. Monitoring continues smoothly.</p>
+    </div>
+
+</div>
+
+<footer>
+    BEACON Project • Learning-Centric & Caregiver-Focused  
+    <br>For awareness only – not medical diagnosis
+</footer>
+
+<script>
+// Live pulse simulation
+setInterval(()=>{
+    let bpm = Math.floor(Math.random()*15)+72;
+    document.getElementById("pulse").innerText = bpm + " BPM";
+},2500);
+</script>
+
+</body>
+</html>
